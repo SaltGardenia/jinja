@@ -1472,6 +1472,59 @@ two categories:
     Get an attribute of an object.  (See :ref:`variables`)
 
 
+Operator Precedence
+~~~~~~~~~~~~~~~~~~~~
+
+Operators are listed from lowest to highest precedence. Most binary operators
+are left-associative, and parentheses can always be used to change the
+evaluation order.
+
+.. list-table::
+   :header-rows: 1
+
+   * - Precedence
+     - Operators
+     - Associativity
+   * - 1 (lowest)
+     - ``if`` / ``else``
+     - right
+   * - 2
+     - ``or``
+     - left
+   * - 3
+     - ``and``
+     - left
+   * - 4
+     - ``not``
+     - prefix
+   * - 5
+     - ``==``, ``!=``, ``<``, ``<=``, ``>``, ``>=``, ``in``, ``not in``
+     - chained
+   * - 6
+     - ``+``, ``-``
+     - left
+   * - 7
+     - ``~``
+     - left
+   * - 8
+     - ``*``, ``/``, ``//``, ``%``
+     - left
+   * - 9
+     - ``**``
+     - left
+   * - 10
+     - unary ``+``, ``-``
+     - prefix
+   * - 11 (highest)
+     - ``|`` filters, ``is`` tests, calls, ``.`` and ``[]``
+     - postfix
+
+Some consequences differ from Python: ``{{ 3 ** 2 ** 3 }}`` is
+``(3 ** 2) ** 3``, and ``{{ -2 ** 2 }}`` is ``(-2) ** 2``. String
+concatenation binds more tightly than addition, so ``{{ a ~ b + c }}`` is
+``(a ~ b) + c``. Filters and tests bind most tightly:
+``{{ 1 + "2" | int }}`` is ``1 + ("2" | int)``.
+
 .. _if-expression:
 
 If Expression
