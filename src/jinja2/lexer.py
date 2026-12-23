@@ -185,7 +185,7 @@ def _describe_token_type(token_type: str) -> str:
 def describe_token(token: "Token") -> str:
     """Returns a description of the token."""
     if token.type == TOKEN_NAME:
-        return token.value
+        return t.cast(str, token.value)
 
     return _describe_token_type(token.type)
 
@@ -269,7 +269,7 @@ class Failure:
 class Token(t.NamedTuple):
     lineno: int
     type: str
-    value: str
+    value: t.Any
 
     def __str__(self) -> str:
         return describe_token(self)

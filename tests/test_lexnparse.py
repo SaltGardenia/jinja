@@ -101,6 +101,13 @@ class TestLexer:
         tmpl = env.from_string("""{{ 'foo'|pprint }}|{{ 'bär'|pprint }}""")
         assert tmpl.render() == pformat("foo") + "|" + pformat("bär")
 
+    def test_token_value_types(self, env):
+        tokens = {
+            token.type: token.value for token in env.lexer.tokenize("{{ 1 + 2.5 }}")
+        }
+        assert tokens["integer"] == 1
+        assert tokens["float"] == 2.5
+
     def test_operators(self, env):
         from jinja2.lexer import operators
 
