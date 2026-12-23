@@ -101,6 +101,13 @@ class TestLexer:
         tmpl = env.from_string("""{{ 'foo'|pprint }}|{{ 'bär'|pprint }}""")
         assert tmpl.render() == pformat("foo") + "|" + pformat("bär")
 
+    def test_error_uses_filename(self, env):
+        with pytest.raises(TemplateSyntaxError) as exc_info:
+            list(env.lexer.tokenize("{# unclosed", "<string>", "file.html"))
+
+        assert exc_info.value.filename == "file.html"
+        assert exc_info.value.name is None
+
     def test_operators(self, env):
         from jinja2.lexer import operators
 

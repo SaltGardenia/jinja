@@ -13,6 +13,8 @@ Unreleased
 -   Use modern packaging metadata with ``pyproject.toml`` instead of ``setup.cfg``.
     :pr:`1793`
 -   Use ``flit_core`` instead of ``setuptools`` as build backend.
+-   Lexer errors set ``filename`` instead of ``name`` on
+    ``TemplateSyntaxError``. :issue:`1688`
 
 
 Version 3.1.6
